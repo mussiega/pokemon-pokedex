@@ -307,9 +307,32 @@ h1 {
 
 .stat-row {
     display: grid;
-    grid-template-columns: 100px 1fr 50px;
+    grid-template-columns: 100px 1fr 50px auto;
     align-items: center;
     gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.stat-row:hover {
+    background-color: #f0f0f0;
+}
+
+.stat-row.highest-stat {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border-left: 4px solid gold;
+    padding-left: 8px;
+}
+
+.stat-badge {
+    font-size: 1.1em;
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
 }
 
 .stat-name {
@@ -336,6 +359,27 @@ h1 {
     font-weight: bold;
     color: #333;
     font-size: 0.9em;
+}
+
+.total-stats {
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.total-value {
+    font-size: 1.5em;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
 }
 
 .abilities-container,

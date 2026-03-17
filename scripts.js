@@ -185,15 +185,24 @@ function renderPokemonList(pokemonArray) {
 
 async function showPokemonDetails(pokemon) {
     const typesList = pokemon.types.map(type => `<span class=\"type ${type}\">${type}</span>`).join('');
-    const statsList = pokemon.stats.map(stat => `
-        <div class=\"stat-row\">
+    
+    // Calculate total stats and find highest
+    const totalStat = pokemon.stats.reduce((sum, stat) => sum + stat.base_stat, 0);
+    const maxStat = Math.max(...pokemon.stats.map(s => s.base_stat));
+    
+    const statsList = pokemon.stats.map(stat => {
+        const isHighest = stat.base_stat === maxStat;
+        const highlightClass = isHighest ? 'highest-stat' : '';
+        return `
+        <div class=\"stat-row ${highlightClass}\">
             <span class=\"stat-name\">${stat.stat.name}</span>
             <div class=\"stat-bar\">
                 <div class=\"stat-fill\" style=\"width: ${(stat.base_stat / 150) * 100}%\"></div>
             </div>
             <span class=\"stat-value\">${stat.base_stat}</span>
+            ${isHighest ? '<span class=\"stat-badge\">🏆</span>' : ''}
         </div>
-    `).join('');
+    `}).join('');
     
     const abilitiesList = pokemon.abilities.length > 0 
         ? pokemon.abilities.map(ability => `<span class=\"ability-tag\">${ability}</span>`).join('')
@@ -238,6 +247,9 @@ async function showPokemonDetails(pokemon) {
             
             <h3>Stats</h3>
             <div class=\"stats-container\">${statsList}</div>
+            <div class=\"total-stats\">
+                <strong>Total Stats:</strong> <span class=\"total-value\">${totalStat}</span>
+            </div>
         </div>
     `;
     
