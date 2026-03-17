@@ -3,12 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snipers Peak Pokédex</title>
+    <title>Pokédex - For Human Beings That Play The Good Pokemon Games</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Snipers Peak Pokédex (Gen 1–5)</h1>
+        <div class="header">
+            <h1>Pokédex for human beings that play the good pokemon games</h1>
+            <p class="subtitle">Gen 1–5 • All Forms & Evolutions</p>
+        </div>
+        
+        <div class="controls">
+            <div class="game-selector">
+                <label for="game-version">Game Version:</label>
+                <select id="game-version" class="version-select">
+                    <option value="red">Red/Blue</option>
+                    <option value="gold">Gold/Silver</option>
+                    <option value="ruby">Ruby/Sapphire</option>
+                    <option value="fire-red">FireRed/LeafGreen</option>
+                    <option value="diamond">Diamond/Pearl</option>
+                    <option value="black">Black/White</option>
+                    <option value="black-2">Black 2/White 2</option>
+                </select>
+            </div>
+        </div>
         
         <input 
             type="text" 
