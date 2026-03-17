@@ -1,0 +1,1 @@
+#!/bin/bash\n# Deployment script for Pokédex\n\n# Deploy to Vercel\necho "Deploying to Vercel..."\nvercel --prod\n\necho "✅ Deployment complete!"\necho "Your site is now live at your Vercel domain."\n
